@@ -4,32 +4,33 @@
 <title>Hisabix Calculator – হিসাবিক্স ক্যালকুলেটর</title>
 <meta name="description" content="Hisabix Calculator (হিসাবিক্স ক্যালকুলেটর): scientific calculator, history, unit converter, discount calculator.">
 <style>
-:root{--bg:#f1f3f4;--panel:#fff;--key:#f1f3f4;--hov:#e4e7e9;--text:#202124;--mut:#5f6368;--line:#dadce0;--accent:#1a73e8}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171717;--panel:#202124;--key:#2d2e31;--hov:#3a3b3f;--text:#e8eaed;--mut:#9aa0a6;--line:#3c4043}}
-:root[data-theme=dark]{--bg:#171717;--panel:#202124;--key:#2d2e31;--hov:#3a3b3f;--text:#e8eaed;--mut:#9aa0a6;--line:#3c4043}
+:root{--panel:#f7f7f7;--pad:#e4e4e7;--dig:#fdfdfd;--key:#ececee;--hov:#eeeeef;--text:#202124;--num:#555;--mut:#666;--line:#dcdcdf;--accent:#1a73e8;--org:#e8590c}
+:root[data-theme=dark]{--panel:#1b1b1b;--pad:#0f0f0f;--dig:#262626;--key:#2d2d2d;--hov:#333;--text:#e8eaed;--num:#d0d0d0;--mut:#a0a0a0;--line:#3a3a3a;--org:#ff8a50}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{background:var(--panel);color:var(--text);font-family:Roboto,system-ui,sans-serif}
-.calc{display:flex;flex-direction:column;height:100%;max-width:440px;margin:0 auto;padding:6px 12px 12px}
-.bar{display:flex;align-items:center;gap:2px}.sp{flex:1}
-button{font:inherit;border:0;color:var(--text);background:var(--key);cursor:pointer;transition:background .12s,transform .08s}
-button:active{transform:scale(.95)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.ic{background:none;font-size:22px;width:44px;height:44px;border-radius:22px;color:var(--mut)}
-.ic:hover{background:var(--hov)}
-.screen{flex:1;min-height:110px;padding:8px 10px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;text-align:right;overflow:hidden}
+.calc{display:flex;flex-direction:column;height:100%;max-width:520px;margin:0 auto}
+.sp{flex:1}
+button{font:inherit;border:0;color:var(--text);background:var(--key);cursor:pointer;transition:background .1s}
+button:active{filter:brightness(.93)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.ic{background:none;width:46px;height:46px;border-radius:23px;color:var(--mut);display:grid;place-items:center;padding:0;font-size:22px}
+.ic svg{width:24px;height:24px;fill:currentColor}.ic:hover{background:var(--hov)}
+.screen{flex:1;min-height:90px;padding:8px 22px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;text-align:right;overflow:hidden}
 .prev{color:var(--mut);font-size:20px;min-height:26px;word-break:break-all}
-.expr{font-size:46px;line-height:1.15;word-break:break-all;min-height:52px}.expr.long{font-size:32px}
+.expr{font-size:60px;font-weight:300;line-height:1.1;word-break:break-all;min-height:66px}.expr.long{font-size:38px}
 .pre{color:var(--mut);font-size:24px;min-height:32px}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.keys button{height:clamp(50px,8.4vh,66px);font-size:26px;border-radius:33px}
+.tools{display:flex;justify-content:space-between;align-items:center;padding:2px 12px 6px}
+.fxb{font-size:20px;font-style:italic;font-weight:500}.fxb.on{color:var(--accent)}
+.bk{color:var(--accent)}
+.pad{background:var(--pad);padding-top:2px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.keys button{height:clamp(54px,min(22vw,10.4vh),100px);font-size:40px;font-weight:300;border-radius:0;background:var(--dig);color:var(--num)}
 .keys button:hover,.sci button:hover{background:var(--hov)}
-.op{background:color-mix(in srgb,var(--accent) 20%,var(--panel))!important;color:color-mix(in srgb,var(--accent) 85%,var(--text))!important}
-.clr{background:#fce8e6!important;color:#b3261e!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .clr{background:#4a2c2a!important;color:#f2b8b5!important}}
-:root[data-theme=dark] .clr{background:#4a2c2a!important;color:#f2b8b5!important}
-.eq{grid-column:span 4;background:var(--accent)!important;color:#fff!important}
-.sci{display:none;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}.sci.on{display:grid}
-.sci button{height:40px;font-size:16px;border-radius:20px}
+.op{color:var(--accent)!important}
+.clr{color:var(--org)!important}
+.eq{background:var(--accent)!important;color:#fff!important}
+.sci{display:none;grid-template-columns:repeat(6,1fr);gap:2px;margin-bottom:2px}.sci.on{display:grid}
+.sci button{height:44px;font-size:17px;border-radius:0;background:var(--dig);color:var(--num)}
 .panel{position:fixed;inset:0;background:var(--panel);display:none;flex-direction:column;padding:6px 14px 14px;overflow:auto;z-index:5}
 .panel.on{display:flex}
 .panel>div,.panel>label{max-width:440px;width:100%;margin-left:auto;margin-right:auto}
@@ -48,26 +49,26 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 .empty{color:var(--mut);padding:24px 6px}
 </style></head><body>
 <main class="calc">
- <div class="bar">
-  <button class="ic" id="bh" aria-label="History">⟲</button>
-  <button class="ic" id="bc" aria-label="Converter">⇄</button>
-  <button class="ic" id="bs" aria-label="Settings">⚙</button>
-  <span class="sp"></span>
-  <button class="ic" id="bf" aria-label="Scientific keys">fx</button>
+  <div class="screen" aria-live="polite"><div class="prev" id="prev"></div><div class="expr" id="expr">0</div><div class="pre" id="pre"></div></div>
+ <div class="tools" id="tools">
+  <button class="ic" id="bh" aria-label="History"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 1 1 2.05 4.95l-1.41 1.41A9 9 0 1 0 13 3zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></button>
+  <button class="ic" id="bc" aria-label="Converter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.99 11 3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg></button>
+  <button class="ic fxb" id="bf" aria-label="Scientific keys">fx</button>
+  <button class="ic" id="bt" aria-label="Light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM12 18V6c3.31 0 6 2.69 6 6s-2.69 6-6 6z"/></svg></button>
+  <button class="ic" id="bs" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
+  <button class="ic bk" id="bb" data-k="B" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z"/></svg></button>
  </div>
- <div class="screen" aria-live="polite"><div class="prev" id="prev"></div><div class="expr" id="expr">0</div><div class="pre" id="pre"></div></div>
- <div class="sci" id="sci">
+ <div class="pad"><div class="sci" id="sci">
   <button id="kd" data-k="DEG">DEG</button><button data-k="sin(">sin</button><button data-k="cos(">cos</button><button data-k="tan(">tan</button><button data-k="ln(">ln</button><button data-k="log(">log</button>
   <button data-k="π">π</button><button data-k="e">e</button><button data-k="√(">√</button><button data-k="^">xʸ</button><button data-k="!">x!</button><button data-k="²">x²</button>
  </div>
  <div class="keys" id="keys">
-  <button class="clr" data-k="C">AC</button><button class="op" data-k="(">(</button><button class="op" data-k=")">)</button><button class="op" data-k="B" aria-label="Delete">⌫</button>
-  <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="÷">÷</button>
-  <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="×">×</button>
-  <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="−">−</button>
-  <button class="op" data-k="%">%</button><button data-k="0">0</button><button data-k=".">.</button><button class="op" data-k="+">+</button>
-  <button class="eq" data-k="=">=</button>
- </div>
+  <button class="clr" data-k="C">C</button><button class="op" data-k="()">( )</button><button class="op" data-k="%">%</button><button class="op" data-k="÷">÷</button>
+  <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="×">×</button>
+  <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="−">−</button>
+  <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+">+</button>
+  <button data-k="0">0</button><button data-k="00">00</button><button data-k=".">.</button><button class="eq" data-k="=">=</button>
+ </div></div>
 </main>
 
 <section class="panel" id="ph"><div class="ph"><button class="ic" data-close aria-label="Back">←</button><h2>History</h2><span class="sp"></span><button class="ic" id="hc" aria-label="Clear history">🗑</button></div><div id="hl"></div></section>
@@ -93,8 +94,10 @@ var S={theme:"auto",accent:"#1a73e8",vib:true,dec:10,sep:true,deg:true,sci:false
 try{Object.assign(S,JSON.parse(localStorage.getItem("calc.s")||"{}"))}catch(e){}
 var H=[];try{H=JSON.parse(localStorage.getItem("calc.h")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("calc.s",JSON.stringify(S));localStorage.setItem("calc.h",JSON.stringify(H))}catch(e){}}
-function look(){var r=document.documentElement;if(S.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme);
- r.style.setProperty("--accent",S.accent);$("sci").classList.toggle("on",S.sci);$("kd").textContent=S.deg?"DEG":"RAD"}
+function isDark(){if(S.theme!=="auto")return S.theme==="dark";try{if(window.Native)return Native.night()}catch(e){}return matchMedia("(prefers-color-scheme: dark)").matches}
+function look(){var r=document.documentElement,d=isDark();r.setAttribute("data-theme",d?"dark":"light");r.style.setProperty("--accent",S.accent);
+ $("sci").classList.toggle("on",S.sci);$("bf").classList.toggle("on",S.sci);$("kd").textContent=S.deg?"DEG":"RAD";
+ try{if(window.Native)Native.bars(d)}catch(e){}}
 
 /* ---------- engine (no eval) ---------- */
 function z(x){return Math.abs(x)<1e-12?0:x}
@@ -140,6 +143,7 @@ function render(){elE.textContent=expr?pretty(expr):"0";elE.classList.toggle("lo
 function lastNum(){return(/[0-9.]*$/.exec(expr))[0]}
 var VAL=/[0-9.)%!πe]$/,FUN=/\($/;
 function press(k){
+ if(k==="00"){press("0");return press("0")}
  if(k==="DEG"){S.deg=!S.deg;save();look();return render()}
  if(k==="C"){expr="";prev="";just=false;return render()}
  if(k==="B"){if(just){prev="";just=false}expr=expr.replace(/(sin|cos|tan|ln|log|√)\($|.$/,"");return render()}
@@ -150,6 +154,7 @@ function press(k){
    prev=pretty(full)+" =";expr=out;just=true}
   catch(e){elR.textContent=e.message==="div0"?"Can’t divide by zero":"Check the expression";return}
   return render()}
+ if(k==="()"){var oo=(expr.match(/\(/g)||[]).length-(expr.match(/\)/g)||[]).length;k=(oo>0&&/[0-9.)%!πe]$/.test(expr))?")":"("}
  var dig=/^[0-9]$/.test(k);
  if(just){if(dig||k==="."||k==="("||k==="π"||k==="e"||/\($/.test(k)){expr=""}just=false;prev=prev}
  var val=VAL.test(expr);
@@ -170,7 +175,7 @@ function press(k){
  render()}
 function tap(){if(S.vib&&navigator.vibrate)try{navigator.vibrate(8)}catch(e){}}
 function keyHandler(e){var b=e.target.closest("button");if(b&&b.dataset.k){tap();press(b.dataset.k)}}
-$("keys").addEventListener("click",keyHandler);$("sci").addEventListener("click",keyHandler);
+$("keys").addEventListener("click",keyHandler);$("sci").addEventListener("click",keyHandler);$("tools").addEventListener("click",keyHandler);
 
 /* ---------- panels ---------- */
 var cur=null;
@@ -225,6 +230,7 @@ $("sdc").onchange=function(){S.dec=+this.value;save();render()};
 $("ssp").onchange=function(){S.sep=this.checked;save();render()};
 $("svb").onchange=function(){S.vib=this.checked;save()};
 $("bs").onclick=function(){openP("pset")};
+$("bt").onclick=function(){S.theme=isDark()?"light":"dark";$("sth").value=S.theme;save();look()};
 look();mark();render();
 })();
 </script></body></html>
