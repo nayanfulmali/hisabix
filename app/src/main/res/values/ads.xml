@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Google's public TEST ids. Replace both with your own AdMob ids before publishing. -->
     <string name="admob_app_id" translatable="false">ca-app-pub-7044711291105721~6963548805</string>
     <string name="admob_banner_id" translatable="false">ca-app-pub-7044711291105721/6552485265</string>
 </resources>
