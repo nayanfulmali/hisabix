@@ -6,23 +6,37 @@ base {
 }
 android {
     namespace 'com.nayanfulmali.hisabix'
-    compileSdk 34
+    compileSdk 36
     defaultConfig {
         applicationId "com.nayanfulmali.hisabix"
         minSdk 24
-        targetSdk 34
-        versionCode 1
+        targetSdk 36
+        versionCode 1   // must go up by 1 (or more) for every upload to Play
         versionName "1.0"
     }
+    signingConfigs {
+        release {
+            if (System.getenv("KEYSTORE_FILE")) {
+                storeFile file(System.getenv("KEYSTORE_FILE"))
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
-        release { minifyEnabled false }
+        release {
+            minifyEnabled false
+            if (System.getenv("KEYSTORE_FILE")) {
+                signingConfig signingConfigs.release
+            }
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
 }
-
 dependencies {
     implementation 'com.google.android.gms:play-services-ads:23.6.0'
 }
